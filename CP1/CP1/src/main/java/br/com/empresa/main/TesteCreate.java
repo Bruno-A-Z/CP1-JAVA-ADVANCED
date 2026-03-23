@@ -22,7 +22,6 @@ public class TesteCreate extends TesteDao {
                 18,
                 "Dev",
                 160,
-
                 50,
                 0
         );

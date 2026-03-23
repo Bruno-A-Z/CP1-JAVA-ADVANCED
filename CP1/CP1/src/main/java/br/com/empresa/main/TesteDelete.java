@@ -1,27 +1,30 @@
 package br.com.empresa.main;
 
-import br.com.empresa.dao.FuncionarioDao;
-import br.com.empresa.dao.FuncionarioDaoImpl;
+import br.com.empresa.model.Funcionario;
 
 import javax.persistence.EntityManager;
 import javax.persistence.EntityManagerFactory;
 import javax.persistence.Persistence;
 
-public class    TesteDelete {
+public class TesteDelete {
+
+    //Remover o func de codigo x
     public static void main(String[] args) {
-        EntityManagerFactory fabrica =
-                Persistence.createEntityManagerFactory("empresa");
+        //Criar a empresa
+        EntityManagerFactory empresa = Persistence.createEntityManagerFactory("empresa");
 
-        EntityManager em = fabrica.createEntityManager();
+        //Criar o Entity Manager
+        EntityManager em = empresa.createEntityManager();
 
-        FuncionarioDao dao = new FuncionarioDaoImpl(em);
+        //Pesquisar o func que sera removido
+        Funcionario funcionario = em.find(Funcionario.class, 1);
 
-        try {
-            dao.remover(3);
-            dao.commit();
-            System.out.println("Funcionario removido!");
-        } catch (Exception e) {
-            System.out.println(e.getMessage());
-        }
+        //Chamar o método remover
+        em.remove(funcionario);
+
+        em.getTransaction().begin();
+        em.getTransaction().commit();
+
+        System.out.println("Funcionario removido!");
     }
 }
