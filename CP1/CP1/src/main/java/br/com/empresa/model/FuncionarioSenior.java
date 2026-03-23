@@ -2,6 +2,7 @@ package br.com.empresa.model;
 
 import javax.persistence.Column;
 
+@Descricao(descricao = "Tabela de Funcionarios Sr")
 public class FuncionarioSenior extends Funcionario{
 
     @Column(name = "BONUS")

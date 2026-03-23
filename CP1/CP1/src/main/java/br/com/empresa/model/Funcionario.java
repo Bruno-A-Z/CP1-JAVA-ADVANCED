@@ -2,6 +2,8 @@ package br.com.empresa.model;
 
 import javax.persistence.*;
 
+
+@Descricao(descricao = "Tabela de Funcionarios Geral")
 @Entity
 @Table(name = "FUNCIONARIO")
 public class Funcionario {

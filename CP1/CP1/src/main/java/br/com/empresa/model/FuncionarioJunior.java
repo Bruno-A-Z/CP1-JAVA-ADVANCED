@@ -1,5 +1,6 @@
 package br.com.empresa.model;
 
+@Descricao(descricao = "Tabela de Funcionarios Jr")
 public class FuncionarioJunior extends Funcionario{
     public FuncionarioJunior(String nome, int idade, String cargo, double horasTrabalhadas, double ganhoHora, double salarioFinal) {
         super( nome, idade, cargo, horasTrabalhadas, ganhoHora, salarioFinal);

@@ -7,7 +7,7 @@ import javax.persistence.EntityManager;
 import javax.persistence.EntityManagerFactory;
 import javax.persistence.Persistence;
 
-public class TesteDelete {
+public class    TesteDelete {
     public static void main(String[] args) {
         EntityManagerFactory fabrica =
                 Persistence.createEntityManagerFactory("empresa");
